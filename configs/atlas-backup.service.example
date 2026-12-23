@@ -1,0 +1,47 @@
+# atlas-backup.service.example — Hardened systemd oneshot service unit
+#
+# Install:
+#   sudo install -m 0755 scripts/atlas-backup.sh /usr/local/bin/atlas-backup.sh
+#   sudo install -m 0644 configs/atlas-backup.service.example /etc/systemd/system/atlas-backup.service
+#   sudo systemctl daemon-reload
+#
+# Note: If your backups read from /home or invoke `docker exec`, adjust
+# ProtectHome= / PrivateDevices= / supplementary groups carefully for your host.
+
+[Unit]
+Description=atlas-restic-dr automated restic backup and integrity check
+Documentation=https://github.com/<YOUR_GITHUB_ORG>/atlas-restic-dr
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+EnvironmentFile=/etc/atlas-restic-dr/atlas-backup.env
+ExecStart=/usr/local/bin/atlas-backup.sh
+
+# Keep backup IO/CPU polite on production workloads
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+UMask=0077
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/atlas-restic-dr /run/lock
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=atlas-backup

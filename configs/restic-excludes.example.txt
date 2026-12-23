@@ -1,0 +1,77 @@
+# atlas-restic-dr — Example Restic Exclude Patterns
+#
+# Copy to /etc/atlas-restic-dr/restic-excludes.txt and customize for your host.
+# Patterns follow restic's --exclude-file semantics (one pattern per line).
+
+# Virtual and ephemeral OS filesystems
+/proc
+/sys
+/dev
+/run
+/tmp
+/var/tmp
+/mnt
+/media
+/lost+found
+
+# Swap and hibernation files
+/swapfile
+/swap.img
+**/*.swp
+**/*.swo
+
+# Restore verification target (prevent recursive self-backups)
+/tmp/restore-test/**
+
+# Restic local cache and credential files
+/var/lib/atlas-restic-dr/cache/**
+**/.cache/restic/**
+**/.restic-password
+**/.env
+**/*.env.local
+
+# System, package, and user caches
+/var/cache/**
+**/.cache/**
+**/cache/**
+**/tmp/**
+**/__pycache__/**
+**/*.pyc
+**/*.pyo
+
+# Logs and systemd journal (ship logs separately if retention is required)
+/var/log/journal/**
+/var/log/**/*.gz
+**/*.log
+
+# Container and VM ephemeral runtime layers
+/var/lib/docker/overlay2/**
+/var/lib/docker/tmp/**
+/var/lib/docker/containers/**/*-json.log
+/var/lib/containerd/**
+/var/lib/libvirt/images/**/*.tmp
+
+# Live database storage files (back up consistent dumps from staging instead!)
+/var/lib/mongodb/**
+/var/lib/postgresql/**/pg_wal/**
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite-wal
+**/*.sqlite-shm
+**/*.lock
+**/*.pid
+**/*.sock
+
+# Reproducible build and dependency directories
+**/node_modules/**
+**/.venv/**
+**/venv/**
+**/target/**
+**/dist/**
+**/build/**
+**/.pytest_cache/**
+**/.mypy_cache/**
+
+# OS desktop metadata
+**/.DS_Store
+**/Thumbs.db

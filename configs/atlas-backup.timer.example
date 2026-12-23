@@ -1,0 +1,21 @@
+# atlas-backup.timer.example — Scheduled daily backup timer
+#
+# Install:
+#   sudo install -m 0644 configs/atlas-backup.timer.example /etc/systemd/system/atlas-backup.timer
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now atlas-backup.timer
+#   systemctl list-timers atlas-backup.timer
+
+[Unit]
+Description=Daily timer for atlas-restic-dr backup service
+Documentation=https://github.com/<YOUR_GITHUB_ORG>/atlas-restic-dr
+
+[Timer]
+# Adjust schedule and timezone to your maintenance window.
+OnCalendar=*-*-* 03:15:00 UTC
+RandomizedDelaySec=15m
+Persistent=true
+Unit=atlas-backup.service
+
+[Install]
+WantedBy=timers.target
