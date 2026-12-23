@@ -188,7 +188,12 @@ check_prerequisites() {
   fi
 
   if [[ "$DRY_RUN" != "1" ]]; then
-    mkdir -p -m 0700 \
+    mkdir -p \
+      "${STAGING_DIR}" \
+      "${STAGING_DIR}/dumps/mongodb" \
+      "${STAGING_DIR}/dumps/sqlite" \
+      "${STAGING_DIR}/manifests"
+    chmod 0700 \
       "${STAGING_DIR}" \
       "${STAGING_DIR}/dumps/mongodb" \
       "${STAGING_DIR}/dumps/sqlite" \

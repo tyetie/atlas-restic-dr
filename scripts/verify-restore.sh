@@ -275,7 +275,8 @@ main() {
     return 0
   fi
 
-  mkdir -p -m 0700 "$RESTORE_TARGET" "$run_dir"
+  mkdir -p "$RESTORE_TARGET" "$run_dir"
+chmod 0700 "$RESTORE_TARGET" "$run_dir"
   CREATED_RUN_DIR="$run_dir"
 
   restore_snapshot "$run_dir"
